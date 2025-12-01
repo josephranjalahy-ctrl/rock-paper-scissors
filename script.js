@@ -18,8 +18,7 @@ function getHumanChoice() {
 let humanScore = 0;
 let computerScore = 0;
 
-function playRound() {
-  let humanChoice = getHumanChoice();
+function playRound(humanChoice) {
   let computerChoice = getComputerChoice();
 
   if (humanChoice == computerChoice) return "Tie game!";
@@ -32,13 +31,17 @@ function playRound() {
     humanScore++;
     return "You won! Paper beats rock";
   }
+  if (humanChoice == "paper" && computerChoice == "scissors") {
+    computerScore++;
+    return "You lose! Scissors beats paper";
+  }
   if (humanChoice == "rock" && computerChoice == "scissors") {
     humanScore++;
     return "You won! Rock beats scissors";
   }
   if (humanChoice == "scissors" && computerChoice == "rock") {
     computerScore++;
-    return "You lose! Scissors beats rock";
+    return "You lose! Rock beats scissors";
   }
 
   else {
@@ -47,14 +50,18 @@ function playRound() {
 }
 }
 
-function playGame () {
-  for (let i = 0; i < 5; i++) {
-    playRound();
-  }
+let rock = document.querySelector(".rock");
+let paper = document.querySelector(".paper");
+let scissors = document.querySelector(".scissors");
 
-  if (humanScore > computerScore) return "You won!";
-  if (humanScore == computerScore) return "Tie game!";
-  else return "CPU won!";
-  }
+rock.addEventListener('click', () => {
+ console.log(playRound("rock"));
+})
 
-console.log(playGame());
+paper.addEventListener('click', () => {
+  console.log(playRound("paper"));
+})
+
+scissors.addEventListener('click', () => {
+  console.log(playRound("scissors"));
+})
