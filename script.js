@@ -50,9 +50,6 @@ function playRound(humanChoice) {
 }
 }
 
-// Need to rewrite everything with two arguments (also initial function on line 21)
-// Once done, test & ask ChatGPT if there is a shorter way
-
 let div = document.createElement("div");
 
 let rock = document.createElement("button");
@@ -68,14 +65,17 @@ div.appendChild(rock);
 div.appendChild(paper);
 div.appendChild(scissors);
 
+let results = document.createElement("div");
+div.appendChild(results);
+
 rock.addEventListener('click', () => {
- console.log(playRound("rock"));
+ results.textContent = (playRound("rock"));
 })
 
 paper.addEventListener('click', () => {
-  console.log(playRound("paper"));
+  results.textContent = (playRound("paper"));
 })
 
 scissors.addEventListener('click', () => {
-  console.log(playRound("scissors"));
+  results.textContent = (playRound("scissors"));
 })
