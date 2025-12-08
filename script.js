@@ -50,9 +50,23 @@ function playRound(humanChoice) {
 }
 }
 
-let rock = document.querySelector(".rock");
-let paper = document.querySelector(".paper");
-let scissors = document.querySelector(".scissors");
+// Need to rewrite everything with two arguments (also initial function on line 21)
+// Once done, test & ask ChatGPT if there is a shorter way
+
+let div = document.createElement("div");
+
+let rock = document.createElement("button");
+rock.textContent = "Rock";
+let paper = document.createElement("button");
+paper.textContent = "Paper";
+let scissors = document.createElement("button");
+scissors.textContent = "Scissors";
+
+
+document.body.appendChild(div);
+div.appendChild(rock);
+div.appendChild(paper);
+div.appendChild(scissors);
 
 rock.addEventListener('click', () => {
  console.log(playRound("rock"));
