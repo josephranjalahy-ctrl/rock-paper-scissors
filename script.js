@@ -9,3 +9,20 @@ document.body.appendChild(b);
 let c = document.createElement("button");
 c.textContent = "C";
 document.body.appendChild(c);
+
+function processChoice(userInput) {
+  let text = "Processed value: ";
+
+  if (userInput == "A") {
+    return `${text} 1`
+  }
+  if (userInput == "B") {
+    return `${text} 2`
+  }
+  if (userInput == "C") {
+    return `${text} 3`
+  }
+  else return;
+}
+
+console.log(processChoice("A"));
