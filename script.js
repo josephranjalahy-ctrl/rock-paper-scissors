@@ -65,17 +65,39 @@ div.appendChild(rock);
 div.appendChild(paper);
 div.appendChild(scissors);
 
-let results = document.createElement("div");
-div.appendChild(results);
-
 rock.addEventListener('click', () => {
- results.textContent = (playRound("rock"));
+ playFiveRounds("rock");
 })
 
 paper.addEventListener('click', () => {
-  results.textContent = (playRound("paper"));
+  playFiveRounds("paper");
 })
 
 scissors.addEventListener('click', () => {
-  results.textContent = (playRound("scissors"));
+  playFiveRounds("scissors");
 })
+
+let results = document.createElement("div");
+div.appendChild(results);
+let scoreBoard = document.createElement("div");
+div.appendChild(scoreBoard);
+let finalResult = document.createElement("div");
+div.appendChild(finalResult);
+
+function playFiveRounds(humanChoice) {
+  if (humanScore >= 5 || computerScore >= 5) {
+    return;
+  }
+
+  let roundResult = playRound(humanChoice);
+  results.textContent = roundResult;
+
+  scoreBoard.textContent = `You : ${humanScore} | Computer: ${computerScore}`;
+
+  if (humanScore == 5) {
+    finalResult.textContent = 'You won! Human beats computer';
+  }
+  if (computerScore == 5) {
+    finalResult.textContent = 'You lose! Computer beats human';
+  }
+}
