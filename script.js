@@ -25,4 +25,26 @@ function processChoice(userInput) {
   else return;
 }
 
-console.log(processChoice("A"));
+let firstLine = document.createElement("div");
+document.body.appendChild(firstLine);
+let secondLine = document.createElement("div");
+document.body.appendChild(secondLine);
+
+function handleClick(userInput) {
+  let anotherThing = processChoice(userInput);
+  secondLine.textContent = anotherThing;
+
+  if (userInput == "A") {
+    firstLine.textContent = `You clicked: ${userInput}`
+  }
+  if (userInput == "B") {
+    firstLine.textContent = `You clicked: ${userInput}`
+  }
+  if (userInput == "C") {
+    firstLine.textContent = `You clicked: ${userInput}`
+  }
+}
+
+a.addEventListener('click', () => handleClick("A"));
+b.addEventListener('click', () => handleClick("B"));
+c.addEventListener('click', () => handleClick("C"));
